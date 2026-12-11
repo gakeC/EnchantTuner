@@ -1,0 +1,23 @@
+name: EnchantTuner
+version: '1.2'
+main: io.github.oceanio.enchanttuner.EnchantTuner
+api-version: '26.3'
+
+commands:
+  ban_enchant:
+    description: Remove banned enchants
+    usage: /ban_enchant inventory
+    permission: banenchant.use
+  # ===== 確定のエンチャントストーン（2026-12-10追加） =====
+  enchant_stone:
+    description: Give a player the Enchant Stone
+    usage: /enchant_stone give <player> [amount]
+    permission: enchantstone.give
+permissions:
+  banenchant.use:
+    description: Allows use of remove enchant command
+    default: op
+  # ===== 確定のエンチャントストーン（2026-12-10追加） =====
+  enchantstone.give:
+    description: Allows giving Enchant Stones to players
+    default: op

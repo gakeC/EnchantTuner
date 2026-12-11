@@ -1,0 +1,154 @@
+enchant-pool:
+  entries:
+
+    #tools
+    efficiency:
+      weight: 10
+    fortune:
+      weight: 5
+    silk_touch:
+      weight: 5
+    lure:
+      weight: 10
+    luck_of_the_sea:
+      weight: 5
+    delicate:
+      weight: 1
+
+    #sword
+    sharpness:
+      weight: 5
+    smite:
+      weight: 5
+    bane_of_arthropods:
+      weight: 5
+    fire_aspect:
+      weight: 3
+    sweeping_edge:
+      weight: 1
+    knockback:
+      weight: 2
+    looting:
+      weight: 3
+
+    #bow
+    power:
+      weight: 10
+    flame:
+      weight: 2
+    punch:
+      weight: 2
+    infinity:
+      weight: 1
+
+    #crossbow
+    piercing:
+      weight: 5
+    multishot:
+      weight: 5
+    quick_charge:
+      weight: 3
+
+    #trident
+    loyalty:
+      weight: 1
+    impaling:
+      weight: 5
+    channeling:
+      weight: 2
+    riptide:
+      weight: 1
+
+    #spear
+    lunge:
+      weight: 10
+
+    #mace
+    density:
+      weight: 7
+    breach:
+      weight: 3
+    wind_burst:
+      weight: 1
+
+    #armor
+    protection:
+      weight: 5
+    fire_protection:
+      weight: 10
+    projectile_protection:
+      weight: 10
+    blast_protection:
+      weight: 10
+    thorns:
+      weight: 15
+
+    #leggings
+    swift_sneak:
+      weight: 3
+
+    #helmet
+    respiration:
+      weight: 3
+    aqua_affinity:
+      weight: 3
+
+    #boots:
+    feather_falling:
+      weight: 5
+    frost_walker:
+      weight: 7
+    depth_strider:
+      weight: 5
+    soul_speed:
+      weight: 1
+
+    #all
+    unbreaking:
+      weight: 6
+    durability:
+      weight: 3
+
+    # ===== 特殊武器エンチャント（2026-12-10追加） =====
+    # 2026-12-11: 効果軸17種を廃止。チェーン系＋杖CT系のみ。
+    #sword（チェーン系）
+    rengeki:
+      weight: 2
+    zankyo:
+      weight: 2
+    shippu_renkei:
+      weight: 2
+    hangeki:
+      weight: 1
+    renkei_kaiho:
+      weight: 2
+
+    #bow（チェーン系、weightは剣のチェーン系と同水準）
+    chain_gain_bow:
+      weight: 2
+    chain_echo_bow:
+      weight: 2
+    chain_swift_bow:
+      weight: 2
+    chain_counter_bow:
+      weight: 1
+    chain_release_bow:
+      weight: 2
+
+    #staff（CT系）
+    chant_shorten:
+      weight: 3
+    reflux:
+      weight: 1
+
+    #staff（チェーン系、weightは剣のチェーン系と同水準）
+    chain_gain_staff:
+      weight: 2
+    chain_echo_staff:
+      weight: 2
+    chain_swift_staff:
+      weight: 2
+    chain_counter_staff:
+      weight: 1
+    chain_release_staff:
+      weight: 2

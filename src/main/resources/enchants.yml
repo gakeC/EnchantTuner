@@ -1,0 +1,804 @@
+# パーセント型エンチャント（チェーン系15種）の抽選設定。
+# 値 v（%）が出る確率は 1 / v^exponent に比例する（累乗の反比例分布）。
+# 既定（exponent 2.0、1.0〜100.0%）では中央値約2.0%、10%超は約9%、
+# 50%超は約1%、100.0% ちょうどは約10万分の1。
+# 効果量は基準効果 × (1 + %/100) で、100.0% が上限（基準の2倍＝旧最大レベル相当）。
+percent-enchants:
+  exponent: 2.0
+  min-percent: 1.0
+  max-percent: 100.0
+
+enchants:
+
+
+  #ツール類
+  efficiency:
+    type: vanilla
+    key: minecraft:efficiency
+    enable: true
+    display-name: 効率強化
+    max-level: 5
+    target:
+      - pickaxe
+      - shovel
+      - axe
+      - hoe
+      - shears
+  delicate:
+    type: custom
+    key: enchanttuner:delicate
+    enable: true
+    display-name: 繊細
+    max-level: 1
+    target:
+      - hoe
+    effects:
+      - id: delicate_unripe_block
+        args:
+          cancel-unripe: true
+        triggers:
+          - block_break
+  fortune:
+    type: vanilla
+    key: minecraft:fortune
+    enable: true
+    display-name: 幸運
+    max-level: 3
+    target:
+      - pickaxe
+      - shovel
+      - axe
+      - hoe
+    conflicts:
+      - minecraft:silk_touch
+  silk_touch:
+    type: vanilla
+    key: minecraft:silk_touch
+    enable: true
+    display-name: シルクタッチ
+    max-level: 1
+    target:
+      - pickaxe
+      - shovel
+      - axe
+      - hoe
+    conflicts:
+      - minecraft:fortune
+  lure:
+    type: vanilla
+    key: minecraft:lure
+    enable: true
+    display-name: 入れ食い
+    max-level: 3
+    target:
+      - fishing_rod
+  luck_of_the_sea:
+    type: vanilla
+    key: minecraft:luck_of_the_sea
+    enable: true
+    display-name: 宝釣り
+    max-level: 3
+    target:
+      - fishing_rod
+
+  #火力関連
+  sharpness:
+    type: vanilla
+    key: minecraft:sharpness
+    enable: true
+    display-name: ダメージ増加
+    max-level: 5
+    target:
+      - sword
+      - axe
+      - spear
+    conflicts:
+      - minecraft:smite
+      - minecraft:bane_of_arthropods
+  smite:
+    type: vanilla
+    key: minecraft:smite
+    enable: true
+    display-name: アンデッド特効
+    max-level: 5
+    target:
+      - sword
+      - axe
+    conflicts:
+      - minecraft:sharpness
+      - minecraft:bane_of_arthropods
+  bane_of_arthropods:
+    type: vanilla
+    key: minecraft:bane_of_arthropods
+    enable: true
+    display-name: 虫特効
+    max-level: 5
+    target:
+      - sword
+      - axe
+    conflicts:
+      - minecraft:sharpness
+      - minecraft:smite
+  fire_aspect:
+    type: vanilla
+    key: minecraft:fire_aspect
+    enable: true
+    display-name: 火属性
+    max-level: 2
+    target:
+      - sword
+      - spear
+    conflicts:
+  sweeping_edge:
+    type: vanilla
+    key: minecraft:sweeping_edge
+    enable: true
+    display-name: 範囲ダメージ増加
+    max-level: 3
+    target:
+      - sword
+    conflicts:
+      - minecraft:fire_aspect
+  knockback:
+    type: vanilla
+    key: minecraft:knockback
+    enable: true
+    display-name: ノックバック
+    max-level: 2
+    target:
+      - sword
+  power:
+    type: vanilla
+    key: minecraft:power
+    enable: true
+    display-name: 射撃ダメージ増加
+    max-level: 5
+    target:
+      - bow
+  impaling:
+    type: vanilla
+    key: minecraft:impaling
+    enable: true
+    display-name: 水生特効
+    max-level: 5
+    target:
+      - trident
+  flame:
+    type: vanilla
+    key: minecraft:flame
+    enable: true
+    display-name: フレイム
+    max-level: 1
+    target:
+      - bow
+  infinity:
+    type: vanilla
+    key: minecraft:infinity
+    enable: true
+    display-name: 無限
+    max-level: 1
+    target:
+      - bow
+  punch:
+    type: vanilla
+    key: minecraft:punch
+    enable: true
+    display-name: パンチ
+    max-level: 2
+    target:
+      - bow
+  loyalty:
+    type: vanilla
+    key: minecraft:loyalty
+    enable: true
+    display-name: 忠誠
+    max-level: 3
+    target:
+      - trident
+    conflicts:
+      - minecraft:riptide
+  channeling:
+    type: vanilla
+    key: minecraft:channeling
+    enable: true
+    display-name: 召雷
+    max-level: 1
+    target:
+      - trident
+    conflicts:
+      - minecraft:riptide
+  piercing:
+    type: vanilla
+    key: minecraft:piercing
+    enable: true
+    display-name: 貫通
+    max-level: 4
+    target:
+      - crossbow
+    conflicts:
+      - minecraft:multishot
+  multishot:
+    type: vanilla
+    key: minecraft:multishot
+    enable: true
+    display-name: 拡散
+    max-level: 1
+    target:
+      - crossbow
+    conflicts:
+      - minecraft:piercing
+  quick_charge:
+    type: vanilla
+    key: minecraft:quick_charge
+    enable: true
+    display-name: 高速装填
+    max-level: 3
+    target:
+      - crossbow
+  breach:
+    type: vanilla
+    key: minecraft:breach
+    enable: true
+    display-name: 防具貫通
+    max-level: 4
+    target:
+      - mace
+    conflicts:
+      - minecraft:density
+  density:
+    type: vanilla
+    key: minecraft:density
+    enable: true
+    display-name: 重撃
+    max-level: 5
+    target:
+      - mace
+    conflicts:
+      - minecraft:breach
+
+  #移動系
+  depth_strider:
+    type: vanilla
+    key: minecraft:depth_strider
+    enable: true
+    display-name: 水中歩行
+    max-level: 3
+    target:
+      - boots
+    conflicts:
+      - minecraft:frost_walker
+  swift_sneak:
+    type: vanilla
+    key: minecraft:swift_sneak
+    enable: true
+    display-name: スニーク速度上昇
+    max-level: 3
+    target:
+      - leggings
+  frost_walker:
+    type: vanilla
+    key: minecraft:frost_walker
+    enable: true
+    display-name: 氷渡り
+    max-level: 2
+    target:
+      - boots
+    conflicts:
+      - minecraft:depth_strider
+  soul_speed:
+    type: vanilla
+    key: minecraft:soul_speed
+    enable: true
+    display-name: ソウルスピード
+    max-level: 3
+    target:
+      - boots
+  lunge:
+    type: vanilla
+    key: minecraft:lunge
+    enable: true
+    display-name: 突進
+    max-level: 3
+    target:
+      - spear
+  riptide:
+    type: vanilla
+    key: minecraft:riptide
+    enable: true
+    display-name: 激流
+    max-level: 3
+    target:
+      - trident
+    conflicts:
+      - minecraft:channeling
+      - minecraft:loyalty
+  wind_burst:
+    type: vanilla
+    key: minecraft:wind_burst
+    enable: true
+    display-name: ウィンドバースト
+    max-level: 3
+    target:
+      - mace
+
+  #耐性
+  protection:
+    type: vanilla
+    key: minecraft:protection
+    enable: true
+    display-name: ダメージ軽減
+    max-level: 4
+    target:
+      - helmet
+      - chestplate
+      - leggings
+      - boots
+    conflicts:
+      - minecraft:fire_protection
+      - minecraft:projectile_protection
+      - minecraft:blast_protection
+  fire_protection:
+    type: vanilla
+    key: minecraft:fire_protection
+    enable: true
+    display-name: 火炎耐性
+    max-level: 4
+    target:
+      - helmet
+      - chestplate
+      - leggings
+      - boots
+    conflicts:
+      - minecraft:protection
+      - minecraft:projectile_protection
+      - minecraft:blast_protection
+  blast_protection:
+    type: vanilla
+    key: minecraft:blast_protection
+    enable: true
+    display-name: 爆発耐性
+    max-level: 4
+    target:
+      - helmet
+      - chestplate
+      - leggings
+      - boots
+    conflicts:
+      - minecraft:fire_protection
+      - minecraft:projectile_protection
+      - minecraft:protection
+  projectile_protection:
+    type: vanilla
+    key: minecraft:projectile_protection
+    enable: true
+    display-name: 飛び道具耐性
+    max-level: 4
+    target:
+      - helmet
+      - chestplate
+      - leggings
+      - boots
+    conflicts:
+      - minecraft:fire_protection
+      - minecraft:protection
+      - minecraft:blast_protection
+  thorns:
+    type: vanilla
+    key: minecraft:thorns
+    enable: true
+    display-name: 棘の鎧
+    max-level: 3
+    target:
+      - helmet
+      - chestplate
+      - leggings
+      - boots
+  feather_falling:
+    type: vanilla
+    key: minecraft:feather_falling
+    enable: true
+    display-name: 落下耐性
+    max-level: 4
+    target:
+      - boots
+  respiration:
+    type: vanilla
+    key: minecraft:respiration
+    enable: true
+    display-name: 水中呼吸
+    max-level: 3
+    target:
+      - helmet
+  aqua_affinity:
+    type: vanilla
+    key: minecraft:aqua_affinity
+    enable: true
+    display-name: 水中採掘
+    max-level: 1
+    target:
+      - helmet
+
+
+  #その他
+  looting:
+    type: vanilla
+    key: minecraft:looting
+    enable: true
+    display-name: ドロップ増加
+    max-level: 3
+    target:
+      - sword
+      - spear
+  unbreaking:
+    type: vanilla
+    key: minecraft:unbreaking
+    enable: true
+    display-name: 耐久力
+    max-level: 5
+    target:
+      - sword
+      - spear
+      - helmet
+      - chestplate
+      - leggings
+      - boots
+      - pickaxe
+      - axe
+      - shovel
+      - hoe
+      - fishing_rod
+      - bow
+      - crossbow
+      - shield
+      - mace
+      - trident
+      - shears
+
+  durability:
+    type: custom
+    key: enchanttuner:durability
+    enable: true
+    max-level: 4
+    display-name: 最大耐久値増加
+    target:
+      - leather_helmet
+    effects:
+      - id: durability_bonus
+        args:
+          bonus-per-level: 50
+
+
+  # ===== 特殊武器エンチャント（2026-12-10追加） =====
+  # ※ tags はエンドコンテンツの週替わり強化・弱体用の宣言メタデータ。
+  #   現行パーサは tags を読み込まないため、付けても挙動は変わらない。
+  # ※ 2026-12-11: 効果軸17種（剣6・弓6・杖5）を廃止し、チェーン軸のみに回帰。
+  #   廃止IDはサーバー側YAMLに残っていても読み込まれない（RetiredEnchants）。
+
+  # --- 剣（チェーン系） ---
+  # チェーン系エンチャント（剣・弓・杖）は、杖のCT系と同じく
+  # EnchantTuner では効果を発動しない。
+  # 定義とパーセント値（PDC: enchanttuner:<定義ID> / INTEGER、値 = %×10。
+  # あわせて enchanttuner:percent_format / BYTE マーカー）のみ ET が管理し、
+  # チェーンへの反映は SpecialWeapon 側が PDC を読んで実装する。
+  # 効果量 = 基準効果 × (1 + %/100)。例: 10.0% なら基準効果の110%、
+  # 100.0% で基準の2倍（＝旧最大レベル相当）が上限。lore は「連撃 12.3%」形式。
+  # 付与時の % は累乗の反比例分布（確率 ∝ 1/値^n、n は冒頭 percent-enchants）で抽選。
+  # max-level は旧レベル形式の既存アイテム移行換算にだけ使う
+  # （最大Lv2: Lv1→0.0%・Lv2→100.0%、最大Lv1: Lv1→100.0%。効果量は移行前と同じ）。
+  # args の数値は基準効果の仕様値で、SW 側の実装が参照する。
+  # 旧「連携」から改名（2026-12-11）。既存の定義ID・PDCキーは互換のため維持する。
+  rengeki:
+    type: custom
+    key: enchanttuner:rengeki
+    enable: true
+    display-name: 連撃
+    max-level: 2
+    percent: true
+    target:
+      - sword
+    tags:
+      - melee
+      - chain
+    effects:
+      - id: chain_gain
+        args:
+          # 基準効果: チェーン獲得量 +1（実際は ×(1+%/100)。SW側が反映）
+          gain-bonus-per-level: 1
+        triggers: []
+  zankyo:
+    type: custom
+    key: enchanttuner:zankyo
+    enable: true
+    display-name: 残響
+    max-level: 1
+    percent: true
+    target:
+      - sword
+    tags:
+      - melee
+      - chain
+    effects:
+      - id: chain_decay
+        args:
+          # 基準効果: チェーン減衰間隔 +50%（100.0%で×2。SW側が反映）
+          decay-interval-bonus-percent: 50
+        triggers: []
+  shippu_renkei:
+    type: custom
+    key: enchanttuner:shippu_renkei
+    enable: true
+    display-name: 疾風チェーン
+    max-level: 1
+    percent: true
+    target:
+      - sword
+    tags:
+      - melee
+      - chain
+    effects:
+      - id: chain_hit_gain
+        args:
+          # 基準効果: バニラ剣通常ヒット時のチェーン獲得 +0.5（100.0%で+1。SW側が反映）
+          hit-stack-bonus: 0.5
+        triggers: []
+  hangeki:
+    type: custom
+    key: enchanttuner:hangeki
+    enable: true
+    display-name: 反撃の刃
+    max-level: 1
+    percent: true
+    target:
+      - sword
+    tags:
+      - melee
+      - chain
+    effects:
+      - id: chain_just_guard
+        args:
+          # 基準効果: ジャストガード時のチェーン獲得 +2.5（100.0%で+5。SW側が反映）
+          just-guard-stack-bonus: 2.5
+        triggers: []
+  renkei_kaiho:
+    type: custom
+    key: enchanttuner:renkei_kaiho
+    enable: true
+    display-name: チェーン解放
+    max-level: 2
+    percent: true
+    target:
+      - sword
+    tags:
+      - melee
+      - chain
+    effects:
+      - id: chain_release
+        args:
+          # 基準効果: チェーン消費時、消費1つにつきスキルCT −3%（100.0%で−6%。SW側が反映）
+          cooldown-reduce-percent-per-stack: 3
+        triggers: []
+
+  # --- 弓（チェーン系、2026-12-11追加） ---
+  # 剣のチェーン系と同じく定義＋パーセントPDCのみ。チェーンへの反映は SpecialWeapon 側。
+  chain_gain_bow:
+    type: custom
+    key: enchanttuner:chain_gain_bow
+    enable: true
+    display-name: 連射
+    max-level: 2
+    percent: true
+    target:
+      - bow
+    tags:
+      - ranged
+      - chain
+    effects:
+      - id: chain_gain
+        args:
+          # 基準効果: チェーン獲得量 +1（実際は ×(1+%/100)。SW側が反映）
+          gain-bonus-per-level: 1
+        triggers: []
+  chain_echo_bow:
+    type: custom
+    key: enchanttuner:chain_echo_bow
+    enable: true
+    display-name: 残響
+    max-level: 1
+    percent: true
+    target:
+      - bow
+    tags:
+      - ranged
+      - chain
+    effects:
+      - id: chain_decay
+        args:
+          # 基準効果: チェーン減衰間隔 +50%（100.0%で×2。SW側が反映）
+          decay-interval-bonus-percent: 50
+        triggers: []
+  chain_swift_bow:
+    type: custom
+    key: enchanttuner:chain_swift_bow
+    enable: true
+    display-name: 疾風連射
+    max-level: 1
+    percent: true
+    target:
+      - bow
+    tags:
+      - ranged
+      - chain
+    effects:
+      - id: chain_hit_gain
+        args:
+          # 基準効果: 的中時チェーンさらに +0.5（100.0%で+1。SW側が反映）
+          hit-stack-bonus: 0.5
+        triggers: []
+  chain_counter_bow:
+    type: custom
+    key: enchanttuner:chain_counter_bow
+    enable: true
+    display-name: 反撃の矢
+    max-level: 1
+    percent: true
+    target:
+      - bow
+    tags:
+      - ranged
+      - chain
+    effects:
+      - id: chain_counter
+        args:
+          # 基準効果: 被弾時チェーン +1（100.0%で+2。SW側が反映）
+          damaged-stack-bonus: 1
+        triggers: []
+  chain_release_bow:
+    type: custom
+    key: enchanttuner:chain_release_bow
+    enable: true
+    display-name: チェーン解放
+    max-level: 2
+    percent: true
+    target:
+      - bow
+    tags:
+      - ranged
+      - chain
+    effects:
+      - id: chain_release
+        args:
+          # 基準効果: チェーン消費時、消費1つにつきスキルCT −3%（100.0%で−6%。剣のチェーン解放と同値。SW側が反映）
+          cooldown-reduce-percent-per-stack: 3
+        triggers: []
+
+  # --- 杖（CT系） ---
+  # CT系の杖エンチャント（詠唱短縮／還流）は、
+  # 二重適用防止のため EnchantTuner では効果を発動しない。
+  # 定義とレベル（PDC: enchanttuner:<定義ID> / INTEGER）のみ ET が管理し、
+  # スキル性能への反映は SpecialWeapon 側が PDC を読んで実装する。
+  # args の数値は「1レベルあたりの効果量」の仕様値で、SW 側の実装が参照する。
+  chant_shorten:
+    type: custom
+    key: enchanttuner:chant_shorten
+    enable: true
+    display-name: 詠唱短縮
+    max-level: 3
+    target:
+      - staff
+    tags:
+      - magic
+    effects:
+      - id: cooldown_reduce
+        args:
+          # スキルCT −8%/Lv（SW側が反映）
+          percent-per-level: 8
+        triggers: []
+  reflux:
+    type: custom
+    key: enchanttuner:reflux
+    enable: true
+    display-name: 還流
+    max-level: 1
+    target:
+      - staff
+    tags:
+      - magic
+    effects:
+      - id: cooldown_refund
+        args:
+          # スキル命中時 15% でCT即リセット（SW側が反映）
+          chance-percent: 15
+        triggers: []
+
+  # --- 杖（チェーン系、2026-12-11追加） ---
+  # 剣のチェーン系と同じく定義＋パーセントPDCのみ。チェーンへの反映は SpecialWeapon 側。
+  chain_gain_staff:
+    type: custom
+    key: enchanttuner:chain_gain_staff
+    enable: true
+    display-name: 連詠
+    max-level: 2
+    percent: true
+    target:
+      - staff
+    tags:
+      - magic
+      - chain
+    effects:
+      - id: chain_gain
+        args:
+          # 基準効果: チェーン獲得量 +1（実際は ×(1+%/100)。SW側が反映）
+          gain-bonus-per-level: 1
+        triggers: []
+  chain_echo_staff:
+    type: custom
+    key: enchanttuner:chain_echo_staff
+    enable: true
+    display-name: 残響
+    max-level: 1
+    percent: true
+    target:
+      - staff
+    tags:
+      - magic
+      - chain
+    effects:
+      - id: chain_decay
+        args:
+          # 基準効果: チェーン減衰間隔 +50%（100.0%で×2。SW側が反映）
+          decay-interval-bonus-percent: 50
+        triggers: []
+  chain_swift_staff:
+    type: custom
+    key: enchanttuner:chain_swift_staff
+    enable: true
+    display-name: 疾風詠唱
+    max-level: 1
+    percent: true
+    target:
+      - staff
+    tags:
+      - magic
+      - chain
+    effects:
+      - id: chain_hit_gain
+        args:
+          # 基準効果: 命中時チェーンさらに +0.5（100.0%で+1。SW側が反映）
+          hit-stack-bonus: 0.5
+        triggers: []
+  chain_counter_staff:
+    type: custom
+    key: enchanttuner:chain_counter_staff
+    enable: true
+    display-name: 反撃の加護
+    max-level: 1
+    percent: true
+    target:
+      - staff
+    tags:
+      - magic
+      - chain
+    effects:
+      - id: chain_counter
+        args:
+          # 基準効果: 被弾時チェーン +1（100.0%で+2。SW側が反映）
+          damaged-stack-bonus: 1
+        triggers: []
+  chain_release_staff:
+    type: custom
+    key: enchanttuner:chain_release_staff
+    enable: true
+    display-name: チェーン解放
+    max-level: 2
+    percent: true
+    target:
+      - staff
+    tags:
+      - magic
+      - chain
+    effects:
+      - id: chain_release
+        args:
+          # 基準効果: チェーン消費時、消費1つにつきスキルCT −3%（100.0%で−6%。剣のチェーン解放と同値。SW側が反映）
+          cooldown-reduce-percent-per-stack: 3
+        triggers: []
